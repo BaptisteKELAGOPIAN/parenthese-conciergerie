@@ -26,13 +26,13 @@
 
 | Interface Vitrine Publique | Dashboard Administrateur |
 | :---: | :---: |
-| *(Ajouter capture vitrine)* | *(Ajouter capture dashboard)* |
+| ![Interface Vitrine Publique](./assets/vitrine.png) | ![Dashboard Administrateur](./assets/dashboard.png) |
 | *Catalogue des logements & présentation des services* | *Gestion des annonces, statuts et ordre d'affichage* |
 
-| Calendrier de Disponibilités (Bulk Updates) | Formulaire & Upload d'Images |
+| Calendrier de Disponibilités (Bulk Updates) | Édition & Formulaire de Logement |
 | :---: | :---: |
-| *(Ajouter capture calendrier)* | *(Ajouter capture formulaire)* |
-| *Mise à jour en masse des plages de dates disponibles* | *Upload dynamique multi-photos vers Cloudinary* |
+| ![Calendrier de Disponibilités](./assets/calendrier.png) | ![Édition & Formulaire de Logement](./assets/editLogement.png) |
+| *Mise à jour en masse des plages de dates disponibles* | *Formulaire complet de création/édition d'un bien* |
 
 ---
 
