@@ -15,7 +15,7 @@
 
 > [!IMPORTANT]
 > **Projet Réel en Production.**  
-> Ce dépôt sert de **vitrine technique et d'exposition architecturale**. Pour des raisons de propriété intellectuelle client, de respect de la confidentialité des données et de sécurité des accès d'administration, le code source original est conservé dans un dépôt privé.  
+> Ce dépôt sert de **vitrine technique et d'exposition architecturale**, le code source original est conservé dans un dépôt privé.  
 > 
 > L'application est **en ligne et pleinement fonctionnelle** à l'adresse suivante :  
 > 🔗 **[https://parenthese-conciergerie.com](https://parenthese-conciergerie.com)**
