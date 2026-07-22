@@ -22,7 +22,7 @@
 
 ---
 
-## 📸 Aperçu & Captures d'Écran
+## Aperçu & Captures d'Écran
 
 | Interface Vitrine Publique | Dashboard Administrateur |
 | :---: | :---: |
@@ -36,7 +36,7 @@
 
 ---
 
-## 🏗️ Architecture Technique
+## Architecture Technique
 
 Le projet repose sur une **architecture complètement découplée (SPA + API RESTful)** offrant une haute réactivité côté client, un référencement (SEO) optimal et une modularité poussée côté serveur.
 
@@ -77,43 +77,26 @@ graph TD
 
 ---
 
-## 🚀 Défis & Choix Techniques Marquants
+## Fonctionnalités Métier
 
-### 1. Gestion Atomique des Disponibilités (Bulk Calendar Updates)
-- **Problématique** : Un administrateur doit pouvoir ouvrir ou fermer des dizaines de dates simultanément sans générer de requêtes réseau répétitives ni risquer d'incohérence en base de données.
-- **Solution** : Implémentation d'une transaction serveur atomique via **`Prisma.$transaction`** ([availability.service.ts](file:///mnt/c/Users/BaptisteKelagopian/Desktop/code/VK/conciergerie-backend/src/availability/availability.service.ts)). Côté frontend, l'UI permet de composer une plage de dates avec prévisualisation ("changements en attente") avant validation en un seul appel réseau.
+### Espace Public / Visiteurs
+- **Page d'Accueil Dynamique** : Présentation des 2 services phares (Gardiennage de résidences & Gestion de locations saisonnières).
+- **Vitrine Logements** : Affichage trié des biens de location avec détails (capacité, pièces, prix, ville).
+- **Consultation du Calendrier** : Visualisation en direct des disponibilités par logement.
+- **Contact Direct** : Boutons d'action rapides (téléphone, e-mail).
 
-### 2. Pipeline d'Upload & Optimization Média via Cloudinary
-- **Problématique** : Les propriétaires fournissent des photos haute définition lourdes qui risquent de dégrader les temps de chargement du site vitrine.
-- **Solution** : Mise en place d'un flux d'upload direct en mémoire via **Multer Buffer Streams** relié au CDN Cloudinary ([uploads.service.ts](file:///mnt/c/Users/BaptisteKelagopian/Desktop/code/VK/conciergerie-backend/src/uploads/uploads.service.ts)). Cloudinary effectue automatiquement le redimensionnement (`1200x800`), la compression de qualité et la conversion au format moderne `WebP`.
-
-### 3. Classement Dynamique & Visibilité des Logements
-- **Problématique** : L'administrateur souhaite gérer l'ordre exact d'affichage de ses biens en page d'accueil et masquer temporairement certains logements.
-- **Solution** : Ajout des attributs `displayOrder` et `active` dans le modèle PostgreSQL avec boutons d'action instantanés dans l'admin dashboard, synchronisés en direct avec TanStack Query (`invalidateQueries`).
-
----
-
-## 📋 Fonctionnalités Métier
-
-### 🌐 Espace Public / Visiteurs
-- 🏠 **Page d'Accueil Dynamique** : Présentation des 2 services phares (Gardiennage de résidences & Gestion de locations saisonnières).
-- 🏘️ **Vitrine Logements** : Affichage trié des biens de location avec détails (capacité, pièces, prix, ville).
-- 📅 **Consultation du Calendrier** : Visualisation en direct des disponibilités par logement.
-- 📞 **Contact Direct** : Boutons d'action rapides (téléphone, e-mail).
-
-### ⚙️ Espace Administration
-- 🔐 **Authentification Sécurisée** : Connexion via JWT.
-- 📊 **Tableau de Bord KPI** : Statistiques clés (total d'annonces, tarif moyen par nuitée, villes couvertes).
-- 🔀 **Réordonnancement & Statut** : Modification en 1 clic de l'ordre d'affichage (`displayOrder`) et basculement actif/inactif.
-- 📆 **Gestionnaire de Disponibilités** : Modal interactif pour définir des plages de dates disponibles/occupées.
-- 📝 **CRUD Annonces & Upload Multi-photos** : Formulaire complet de création/édition avec gestion des commodités et téléversement d'images.
+### Espace Administration
+- **Authentification Sécurisée** : Connexion via JWT.
+- **Tableau de Bord KPI** : Statistiques clés (total d'annonces, tarif moyen par nuitée, villes couvertes).
+- **Réordonnancement & Statut** : Modification en 1 clic de l'ordre d'affichage (`displayOrder`) et basculement actif/inactif.
+- **Gestionnaire de Disponibilités** : Modal interactif pour définir des plages de dates disponibles/occupées.
+- **CRUD Annonces & Upload Multi-photos** : Formulaire complet de création/édition avec gestion des commodités et téléversement d'images.
 
 ---
 
 ## 📁 Structure du Projet
 
 ```text
-VK/
 ├── conciergerie-backend/     # API NestJS 11 & ORM Prisma
 │   ├── prisma/                # Schéma PostgreSQL & migrations
 │   ├── src/
